@@ -32,7 +32,7 @@
                 "services": "Serviços",
                 "technologies": "Tecnologias",
                 "blog": "Blog",
-                "linktree": "Linktree",
+                "links": "Links",
                 "contact": "Contato"
             },
             "header": {
@@ -91,7 +91,7 @@
                 "services": "Services",
                 "technologies": "Technologies",
                 "blog": "Blog",
-                "linktree": "Linktree",
+                "links": "Links",
                 "contact": "Contact"
             },
             "header": {
