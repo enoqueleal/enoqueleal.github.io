@@ -1,7 +1,6 @@
-# Publica enoque.dev no GitHub Pages:
-#   /                       página principal (HTML estático na raiz)
-#   /design-patterns-quiz/  quiz
-# O blog fica em https://blog.enoque.dev/, publicado pelo repositório enoqueleal/blog.enoque.dev.
+# Publica enoque.dev no GitHub Pages: a página principal (HTML estático na raiz).
+# O blog fica em https://blog.enoque.dev/ (repositório enoqueleal/blog.enoque.dev) e os
+# quizzes em https://quizzes.enoque.dev/ (repositório enoqueleal/quizzes.enoque.dev).
 # Requer Settings → Pages → Source = "GitHub Actions".
 name: Deploy site
 
@@ -29,10 +28,10 @@ jobs:
       - name: Configurar Pages
         uses: actions/configure-pages@v5
 
-      - name: Montar página principal e quiz
+      - name: Montar página principal
         run: |
           mkdir -p _site
-          cp -R index.html CNAME css js fonts img design-patterns-quiz _site/
+          cp -R index.html CNAME css js fonts img _site/
           find _site -name '.DS_Store' -delete
 
       - name: Enviar artefato
