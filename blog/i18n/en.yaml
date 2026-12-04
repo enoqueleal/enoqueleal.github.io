@@ -7,12 +7,8 @@
   translation: Light
 - id: themeDark
   translation: Dark
-- id: recentPosts
-  translation: Recent articles
-- id: allPosts
-  translation: See all articles
-- id: noPostsYet
-  translation: The first articles are coming soon.
+- id: articlesHeading
+  translation: Articles
 - id: originalText
   translation: Original text
 - id: relatedPosts

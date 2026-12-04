@@ -42,11 +42,13 @@ hugo new --source blog content.pt/docs/java/streams.md          # nova página n
 
 | Pasta | No menu | URL (PT / EN) | Para quê |
 |---|---|---|---|
-| `posts/` | **Artigos** (lista, não um a um) | `/blog/posts/<slug>/` · `/blog/en/posts/<slug>/` | Textos com data e tags, em ordem cronológica, com RSS (`/blog/posts/index.xml`) |
+| `posts/` | **Artigos** (a home é a lista; não aparecem um a um) | `/blog/posts/<slug>/` · `/blog/en/posts/<slug>/` | Textos com data e tags, em ordem cronológica, com RSS (`/blog/posts/index.xml`) |
 | `docs/` | **Trilhas**, em árvore | `/blog/trilhas/<trilha>/` · `/blog/en/tracks/<trilha>/` | Conteúdo de referência por assunto: `java`, `aws`, `devops`, `observability` |
+| `sobre.md` | **Sobre** | `/blog/sobre/` · `/blog/en/about/` | Resumo do blog: propósito, temas e organização |
 
 - Os artigos nascem com `draft: true`. Remova a linha para publicar. Use `tags` (ex.: `["java", "aws"]`) e, se quiser, `summary` para o resumo da lista. As tags são hashtags: só minúsculas e dígitos, sem acento, espaço ou hífen (`bancodedados`), exibidas como `#java`.
-- A home do blog lista os 5 artigos mais recentes (shortcode `{{</* recent-posts */>}}`).
+- **A home do blog é a lista de artigos**, paginada e em cartões, gerada por `layouts/home.html` (cartão em `layouts/_partials/docs/post-card.html`, igual ao da lista do tema). `/blog/posts/` e `/blog/en/posts/` redirecionam para a home (`aliases` no `_index.md` de cada idioma); a seção `posts/` só gera o RSS (`outputs: [rss]`).
+- O item **Artigos** do menu fica em `languages.<idioma>.menus.before`, no `hugo.yaml`, para ter o nome traduzido. As redes e enoque.dev (`menus.after`) são uma lista só, compartilhada pelos dois idiomas com a âncora YAML `&menuAfter`.
 - `BookSection: /` faz o menu mostrar **todas as pastas de primeiro nível**. Uma pasta nova nesse nível aparece no menu, a menos que o `_index.md` dela tenha `bookHidden: true`.
 - **Trilhas** aparece recolhida no menu (`bookCollapseSection: true` em `docs/_index.md`). O texto e a seta abrem e fecham a seção, graças ao override `layouts/_partials/docs/menu-filetree.html`, e ela vem aberta quando o leitor está numa trilha. Uma trilha com muitas páginas pode ser recolhida do mesmo jeito, no `_index.md` dela. **Artigos** não tem subitens.
 - Links internos usam o caminho do conteúdo (`/docs/java/`), não a URL final; o tema avisa no build se o destino não existir.

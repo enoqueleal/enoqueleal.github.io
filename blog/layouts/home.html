@@ -1,0 +1,30 @@
+{{/* Home do blog = lista de artigos do idioma (change blog-home-articles-about). */}}
+{{ define "main" }}
+  <header class="markdown book-home-header">
+    <h1>{{ i18n "articlesHeading" }}</h1>
+  </header>
+  {{ $paginator := .Paginate (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{ range $paginator.Pages }}
+    {{ partial "docs/post-card" . }}
+  {{ end }}
+{{ end }}
+
+{{ define "toc-container" }}
+<aside class="book-toc">
+  <div class="book-toc-content">
+    {{ template "toc" . }}
+  </div>
+</aside>
+{{ end }}
+
+{{ define "breadcrumbs" }}
+<!-- -->
+{{ end }}
+
+{{ define "toc" }}
+  {{ partial "docs/taxonomy" . }}
+{{ end }}
+
+{{ define "footer" }}
+  {{ partial "docs/pagination" . }}
+{{ end }}

@@ -36,6 +36,37 @@ languages:
     languageCode: pt-BR
     contentDir: content.pt
     weight: 1
+    menus:
+      before: # "Artigos" leva à home (a lista de artigos); definido por idioma para o nome ser traduzido
+        - name: "Artigos"
+          title: "Artigos"
+          pageRef: "/"
+          weight: 1
+          params:
+            bookIcon: article
+      # redes e site principal: mesma lista nos dois idiomas (âncora YAML)
+      after: &menuAfter
+        - name: "GitHub"
+          url: "https://github.com/enoqueleal"
+          weight: 10
+          params:
+            bookIcon: github
+        - name: "LinkedIn"
+          url: "https://www.linkedin.com/in/enoqueleal"
+          weight: 20
+          params:
+            bookIcon: linkedin
+        - name: "YouTube"
+          url: "https://www.youtube.com/@enoque-dev"
+          weight: 30
+          params:
+            bookIcon: youtube
+        - name: "enoque.dev"
+          url: "https://enoque.dev/"
+          weight: 40
+          params:
+            bookIcon: website
+            bookNewTab: false # site principal: abre na mesma aba
     permalinks:
       page:
         docs: /trilhas/:sections[1:]/:slug/
@@ -46,6 +77,15 @@ languages:
     languageCode: en
     contentDir: content.en
     weight: 2
+    menus:
+      before: # "Articles" leva à home (a lista de artigos); definido por idioma para o nome ser traduzido
+        - name: "Articles"
+          title: "Articles"
+          pageRef: "/"
+          weight: 1
+          params:
+            bookIcon: article
+      after: *menuAfter
     permalinks:
       page:
         docs: /tracks/:sections[1:]/:slug/
@@ -61,37 +101,6 @@ taxonomies:
 services:
   googleAnalytics:
     ID: G-X9L3PKSVL0
-
-menu:
-  before:
-    - name: "Home"
-      title: "Home" # sem isto o tema exibe o título da página ("Blog")
-      pageRef: "/" # página inicial do blog no idioma atual (/blog/ ou /blog/en/)
-      weight: 1
-      params:
-        bookIcon: home
-  after:
-    - name: "GitHub"
-      url: "https://github.com/enoqueleal"
-      weight: 10
-      params:
-        bookIcon: github
-    - name: "LinkedIn"
-      url: "https://www.linkedin.com/in/enoqueleal"
-      weight: 20
-      params:
-        bookIcon: linkedin
-    - name: "YouTube"
-      url: "https://www.youtube.com/@enoque-dev"
-      weight: 30
-      params:
-        bookIcon: youtube
-    - name: "enoque.dev"
-      url: "https://enoque.dev/"
-      weight: 40
-      params:
-        bookIcon: website
-        bookNewTab: false # site principal: abre na mesma aba
 
 params:
   BookTheme: auto
