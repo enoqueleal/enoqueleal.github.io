@@ -17,11 +17,8 @@ Thumbs.db
 .classpath
 .settings/
 
-# Hugo
-blog/public/
+# Artefato do deploy simulado localmente
 _site/
-blog/resources/
-blog/.hugo_build.lock
 
 # Node modules (if using npm)
 node_modules/
