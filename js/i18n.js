@@ -1,7 +1,7 @@
 (function() {
     'use strict';
 
-    // Preferência de idioma compartilhada com o blog (blog.enoque.dev) e o quiz,
+    // Preferência de idioma compartilhada com o blog (blog.enoque.dev) e os quizzes (quizzes.enoque.dev),
     // pelo contrato de js/prefs.js: cookie em enoque.dev, com localStorage de reserva.
     const STORAGE_KEY = 'preferredLanguage';
     const LEGACY_CODES = { 'pt-BR': 'pt' };
@@ -25,6 +25,7 @@
                 "services": "Serviços",
                 "technologies": "Tecnologias",
                 "blog": "Blog",
+                "quizzes": "Quizzes",
                 "links": "Links",
                 "contact": "Contato"
             },
@@ -84,6 +85,7 @@
                 "services": "Services",
                 "technologies": "Technologies",
                 "blog": "Blog",
+                "quizzes": "Quizzes",
                 "links": "Links",
                 "contact": "Contact"
             },
