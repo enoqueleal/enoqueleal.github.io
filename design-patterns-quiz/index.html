@@ -7,14 +7,16 @@
     <title>Design Patterns Quiz</title>
     <meta name="description" content="Você conhece design patterns? Responda o quiz, veja as explicações e descubra.">
     <meta name="color-scheme" content="light dark">
+    <!-- Preferências compartilhadas com a página principal e o blog (cookie em enoque.dev) -->
+    <script src="/js/prefs.js"></script>
     <script>
-        // Tema escolhido no blog (localStorage.preferredTheme), aplicado antes do primeiro paint
-        try {
-            var theme = localStorage.getItem('preferredTheme');
-            if (theme === 'auto' || theme === 'light' || theme === 'dark') {
+        // Tema escolhido no blog (preferredTheme), aplicado antes do primeiro paint
+        (function () {
+            var theme = window.enoquePrefs && window.enoquePrefs.get('preferredTheme');
+            if (theme) {
                 document.documentElement.setAttribute('data-theme', theme);
             }
-        } catch (e) {}
+        })();
     </script>
     <meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#151a18" media="(prefers-color-scheme: dark)">

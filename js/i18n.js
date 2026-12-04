@@ -1,26 +1,19 @@
 (function() {
     'use strict';
 
-    // Preferência de idioma compartilhada com o blog (Hugo) e o quiz.
-    // Contrato: localStorage.preferredLanguage = 'pt' | 'en'.
+    // Preferência de idioma compartilhada com o blog (blog.enoque.dev) e o quiz,
+    // pelo contrato de js/prefs.js: cookie em enoque.dev, com localStorage de reserva.
     const STORAGE_KEY = 'preferredLanguage';
     const LEGACY_CODES = { 'pt-BR': 'pt' };
-    const BLOG_URLS = { pt: '/blog/', en: '/blog/en/' };
+    const BLOG_URLS = { pt: 'https://blog.enoque.dev/', en: 'https://blog.enoque.dev/en/' };
+    const prefs = window.enoquePrefs || { get: function() { return null; }, set: function() {} };
 
     function readSavedLanguage() {
-        try {
-            return localStorage.getItem(STORAGE_KEY);
-        } catch (e) {
-            return null;
-        }
+        return prefs.get(STORAGE_KEY);
     }
 
     function saveLanguage(lang) {
-        try {
-            localStorage.setItem(STORAGE_KEY, lang);
-        } catch (e) {
-            // localStorage indisponível (ex.: navegação privada): segue sem persistir
-        }
+        prefs.set(STORAGE_KEY, lang);
     }
 
     // Embedded translations to avoid CORS issues

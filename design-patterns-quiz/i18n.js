@@ -2,8 +2,9 @@
  * Textos de interface do quiz e preferência de idioma.
  * As perguntas ficam em questions.js.
  *
- * Contrato compartilhado com a página principal e o blog:
- * localStorage.preferredLanguage = 'pt' | 'en'
+ * Contrato compartilhado com a página principal e o blog (blog.enoque.dev),
+ * em /js/prefs.js: preferredLanguage = 'pt' | 'en', em cookie no domínio
+ * enoque.dev, com localStorage de reserva.
  */
 (function () {
     'use strict';
@@ -90,20 +91,14 @@
         }
     };
 
+    const prefs = window.enoquePrefs || { get: function () { return null; }, set: function () {} };
+
     function readSaved() {
-        try {
-            return localStorage.getItem(STORAGE_KEY);
-        } catch (e) {
-            return null;
-        }
+        return prefs.get(STORAGE_KEY);
     }
 
     function save(lang) {
-        try {
-            localStorage.setItem(STORAGE_KEY, lang);
-        } catch (e) {
-            // localStorage indisponível (ex.: navegação privada): segue sem persistir
-        }
+        prefs.set(STORAGE_KEY, lang);
     }
 
     function detect() {
@@ -142,7 +137,7 @@
         },
 
         blogUrl: function () {
-            return this.lang === 'pt' ? '/blog/' : '/blog/en/';
+            return this.lang === 'pt' ? 'https://blog.enoque.dev/' : 'https://blog.enoque.dev/en/';
         }
     };
 

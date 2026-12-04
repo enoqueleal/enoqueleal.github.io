@@ -34,7 +34,7 @@
 
 /*
  * Tema escuro. Os tokens se repetem em dois seletores, porque CSS puro não reaproveita um bloco:
- * 1. data-theme="dark": escolhido no seletor de tema do blog (localStorage.preferredTheme);
+ * 1. data-theme="dark": escolhido no seletor de tema do blog (preferredTheme, cookie em enoque.dev via /js/prefs.js);
  * 2. sistema em modo escuro, exceto quando o visitante escolheu "light".
  * Ao alterar uma cor, altere nos dois blocos.
  */
