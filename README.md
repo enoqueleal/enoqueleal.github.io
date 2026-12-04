@@ -57,6 +57,17 @@ hugo new --source blog content.pt/docs/java/streams.md          # nova página n
 
 O menu do blog tem o seletor Automático/Claro/Escuro. A escolha fica em `localStorage.preferredTheme` (`auto`, `light` ou `dark`) e também vale no quiz. A página principal ainda não tem modo escuro.
 
+### Identidade visual
+
+O blog usa a mesma identidade do site e do quiz: verde-água, Roboto nos títulos e Open Sans no texto.
+
+- **Cores:** variáveis no início de `blog/assets/styles/custom.css`, uma por papel (fundo, texto, link, destaque, foco…), nos temas claro e escuro. Os valores vêm da paleta do quiz (`design-patterns-quiz/style.css`). Para mudar uma cor, troque a variável, não as regras.
+- **Sem editar o tema:** as variáveis do hugo-book ficam em `@layer theme`, e o `custom.css`, fora de camada, as sobrescreve.
+- **Fontes:** em `blog/static/fonts/` (Fontsource 5.3.0, licença OFL nos arquivos `LICENSE-*.txt`), declaradas no `custom.css`. O `inject/head.html` faz `preload` das duas usadas em toda página.
+- **Contraste:** o verde `#83af9d` é só decorativo (traços e barras); os links usam `#3d6b5a` no claro e `#93c5b1` no escuro. O teste `e2e/tests/identity.spec.ts` confere cores, fontes e acessibilidade (axe-core) nos dois temas.
+- **Marca:** o ícone `</>` vem de `layouts/_partials/docs/brand.html`, override do partial do tema. Ele vale para o menu lateral e o cabeçalho do celular.
+- **Cartões:** na lista de artigos e nas páginas de tag, cada artigo é um cartão, só por CSS (`.book-post:has(> h2)`). A página do artigo, cujo título é `h1`, não vira cartão. As capas aparecem inteiras, na proporção do arquivo.
+
 ## Internacionalização
 
 A página principal e o quiz traduzem no navegador (`js/i18n.js`, `design-patterns-quiz/i18n.js`). O blog gera páginas por idioma. Os três compartilham a preferência `localStorage.preferredLanguage` com os valores `pt` ou `en`. Quem escolhe um idioma em uma parte do site encontra o mesmo idioma nas outras.

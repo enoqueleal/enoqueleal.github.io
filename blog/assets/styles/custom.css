@@ -1,5 +1,340 @@
 /* Estilos do enoque.dev sobre o hugo-book (carregado por último). */
 
+/* =====================================================================
+   Identidade visual (change harmonize-blog-identity)
+   Paleta e fontes do site enoque.dev e do Design Patterns Quiz
+   (design-patterns-quiz/style.css). As regras abaixo ficam fora de
+   @layer, então vencem as variáveis do tema (themes.css, @layer theme)
+   sem editar o submódulo.
+   ===================================================================== */
+
+/* ---------- fontes (blog/static/fonts, licença OFL) ---------- */
+/* Os caminhos são relativos ao CSS final, servido em /blog/. latin-ext só
+   é baixado se a página usar um caractere dele (unicode-range). */
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/roboto-latin-ext-300-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/roboto-latin-300-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/roboto-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/roboto-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/roboto-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/roboto-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/roboto-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/roboto-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ---------- tokens ---------- */
+/* A ordem importa: claro, escuro e, por último, automático escuro. */
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="auto"] {
+  --font-heading: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --body-background: #ffffff;   /* quiz: --surface (leitura longa em fundo branco) */
+  --body-font-color: #24302c;   /* quiz: --text (13,7:1) */
+  --color-link: #3d6b5a;        /* quiz: --accent-strong (6,1:1) */
+  --color-visited-link: #3d6b5a;
+  --gray-100: #f2f5f3;          /* superfícies suaves (busca, hover, citações) */
+  --gray-200: #dde5e1;          /* quiz: --border */
+  --gray-500: #b7c4be;          /* decorativo: barra das citações, bordas de steps */
+
+  --text-muted: #5b6763;        /* quiz: --muted (5,9:1), datas e metadados */
+  --accent: #83af9d;            /* quiz: --accent; só decorativo (traços, barras) */
+  --accent-soft: #e7f0ec;       /* quiz: --accent-soft; fundo das etiquetas */
+  --focus: #1d5fd1;             /* quiz: --focus */
+}
+
+:root[data-theme="dark"] {
+  --body-background: #151a18;   /* quiz: --bg */
+  --body-font-color: #e6ece9;   /* quiz: --text (14,7:1) */
+  --color-link: #93c5b1;        /* quiz: --accent-strong (9,1:1) */
+  --color-visited-link: #93c5b1;
+  --gray-100: #1e2522;          /* quiz: --surface */
+  --gray-200: #34403b;          /* quiz: --border */
+  --gray-500: #5a6a63;
+
+  --text-muted: #a9b5b0;        /* quiz: --muted (8,3:1) */
+  --accent: #93c5b1;
+  --accent-soft: #23312b;
+  --focus: #8ab4ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --body-background: #151a18;
+    --body-font-color: #e6ece9;
+    --color-link: #93c5b1;
+    --color-visited-link: #93c5b1;
+    --gray-100: #1e2522;
+    --gray-200: #34403b;
+    --gray-500: #5a6a63;
+
+    --text-muted: #a9b5b0;
+    --accent: #93c5b1;
+    --accent-soft: #23312b;
+    --focus: #8ab4ff;
+  }
+}
+
+/* ---------- tipografia e títulos ---------- */
+
+body {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6,
+.book-brand {
+  font-family: var(--font-heading);
+}
+
+.markdown h1,
+.markdown h2 {
+  font-weight: 300;
+}
+
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  font-weight: 500;
+}
+
+/* Traço curto abaixo do título, como os títulos de seção do site. */
+.markdown h1::after,
+.markdown h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 0.5rem;
+  background: var(--accent);
+}
+
+/* Nas listas (artigos e tags), o título de cada artigo é um h2: sem traço. */
+.book-post > h2 {
+  font-weight: 400;
+}
+.book-post > h2::after {
+  content: none;
+}
+
+/* ---------- metadados ---------- */
+
+.book-post-date,
+.video-date,
+.recent-posts time {
+  font-size: var(--font-size-smallest);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.book-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.5rem 0;
+}
+.book-post-tags a {
+  flex: none;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--color-link);
+  font-size: var(--font-size-smallest);
+  text-decoration: none;
+}
+.book-post-tags a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- menu lateral: item ativo ---------- */
+
+.book-menu a.active,
+.book-menu .book-menu-section-title.active {
+  position: relative;
+}
+.book-menu a.active::before,
+.book-menu .book-menu-section-title.active::before {
+  content: "";
+  position: absolute;
+  left: -0.625rem;
+  top: 0.3em;
+  bottom: 0.3em;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ---------- foco ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- marca (change blog-brand-hero-cards) ---------- */
+/* Ícone </> do site, decorativo, na cor de destaque (override docs/brand.html). */
+
+.book-brand a {
+  gap: 0.5rem;
+}
+.book-brand-icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--accent);
+}
+
+/* ---------- artigos em cartões (lista e tags) ---------- */
+/* Só itens de lista: a página do artigo também é .book-post, mas o título dela é h1. */
+
+.book-post:has(> h2) {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease-in-out;
+}
+.book-post:has(> h2):hover,
+.book-post:has(> h2):focus-within {
+  border-color: var(--accent);
+}
+.book-post > h2 {
+  margin-top: 0;
+}
+.book-post-container {
+  align-items: flex-start;
+}
+
+/* Capa inteira, na proporção do arquivo (o tema corta em 4:3). */
+.book-post .book-post-thumbnail img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+
 /* ---------- seletor de tema ---------- */
 
 .theme-switch {
@@ -51,7 +386,7 @@
 }
 
 .theme-switch-option:has(input:focus-visible) {
-  outline: 2px solid var(--color-link);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -83,8 +418,6 @@
 
 .recent-posts time {
   display: block;
-  font-size: 0.875em;
-  opacity: 0.75;
 }
 
 /* ---------- artigos importados ---------- */

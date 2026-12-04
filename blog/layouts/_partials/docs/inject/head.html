@@ -16,3 +16,7 @@
     } catch (e) {}
   })();
 </script>
+{{- /* Fontes do blog (blog/static/fonts): só as usadas em toda página. relURL, e não
+   relLangURL, para as páginas em inglês também usarem /blog/fonts/. */ -}}
+<link rel="preload" href="{{ "fonts/open-sans-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/roboto-latin-300-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
