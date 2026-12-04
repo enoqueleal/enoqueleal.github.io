@@ -483,3 +483,85 @@ h1, h2, h3, h4, h5, h6,
   flex: 1 1 0;
   min-width: 0;
 }
+
+/* ---------- vídeo sob demanda (shortcode video) ---------- */
+
+.video-embed {
+  margin: 1rem 0 1.5rem;
+}
+.video-embed-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #000;
+}
+.video-embed-frame iframe,
+.video-embed-play,
+.video-embed-play img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-embed-play {
+  display: block;
+  cursor: pointer;
+}
+.markdown .video-embed-play img {
+  object-fit: cover;
+  margin: 0;
+}
+.video-embed-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.25rem;
+  height: 3rem;
+  transform: translate(-50%, -50%);
+  filter: none;
+}
+.video-embed-icon-bg {
+  fill: #212121;
+  fill-opacity: 0.8;
+  transition: fill 0.1s, fill-opacity 0.1s;
+}
+.video-embed-icon-arrow {
+  fill: #fff;
+}
+.video-embed-play:hover .video-embed-icon-bg,
+.video-embed-play:focus-visible .video-embed-icon-bg {
+  fill: #f00;
+  fill-opacity: 1;
+}
+.video-embed-play:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.video-embed-caption {
+  margin-top: 0.5rem;
+  font-size: var(--font-size-smaller);
+}
+
+/* ---------- data da vídeo-aula (shortcode video-date) ---------- */
+
+.video-date {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: -0.5rem;
+  font-size: var(--font-size-smaller);
+}
+
+/* ---------- lista de páginas de uma seção (shortcode child-pages) ---------- */
+
+.child-pages > li {
+  margin-bottom: 0.75rem;
+}
+.child-pages > li > a {
+  font-weight: 600;
+}
+.markdown .child-pages > li > p {
+  margin: 0.25rem 0 0;
+}

@@ -13,3 +13,9 @@
     });
   })();
 </script>
+{{- /* Vídeos sob demanda: só nas páginas que usam o shortcode `video`. */ -}}
+{{- if .HasShortcode "video" }}
+{{- with resources.Get "video-embed.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end }}
+{{- end }}

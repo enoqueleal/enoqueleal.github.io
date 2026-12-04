@@ -1,0 +1,24 @@
+{{- /*
+  Override de themes/hugo-book/layouts/_markup/render-image.html.
+  - loading="lazy" e decoding="async": a imagem só é baixada quando se aproxima da tela.
+  - width/height quando a imagem é um recurso do bundle, para o layout não pular.
+  - Uma tradução sem a imagem no próprio bundle usa a do idioma padrão (o Hugo faz esse
+    fallback em .Resources.Get), então as imagens não precisam ser copiadas.
+  - Mantém o comportamento de BookPortableLinks (aviso quando a imagem não existe).
+*/ -}}
+{{- $destination := .Destination -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $resource := false -}}
+{{- if not $url.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $url.Path -}}
+  {{- $resource = or (.PageInner.Resources.Get $path) (resources.Get (strings.TrimPrefix "/assets/" $path)) -}}
+{{- end -}}
+{{- if $resource -}}
+  {{- $destination = $resource.RelPermalink -}}
+{{- else if .Page.Site.Params.BookPortableLinks -}}
+  {{- $destination = partial "docs/links/portable-image" . -}}
+{{- end -}}
+<img src="{{ $destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }}title="{{ . }}" {{ end -}}
+  {{- with $resource }}{{ if and (ne .MediaType.SubType "svg") (eq .ResourceType "image") }}width="{{ .Width }}" height="{{ .Height }}" {{ end }}{{ end -}}
+  loading="lazy" decoding="async" />
+{{- /**/ -}}

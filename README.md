@@ -50,10 +50,25 @@ hugo new --source blog content.pt/docs/java/streams.md          # nova página n
 - **A home do blog é a lista de artigos**, paginada e em cartões, gerada por `layouts/home.html` (cartão em `layouts/_partials/docs/post-card.html`, igual ao da lista do tema). `/blog/posts/` e `/blog/en/posts/` redirecionam para a home (`aliases` no `_index.md` de cada idioma); a seção `posts/` só gera o RSS (`outputs: [rss]`).
 - O item **Artigos** do menu fica em `languages.<idioma>.menus.before`, no `hugo.yaml`, para ter o nome traduzido. As redes e enoque.dev (`menus.after`) são uma lista só, compartilhada pelos dois idiomas com a âncora YAML `&menuAfter`.
 - `BookSection: /` faz o menu mostrar **todas as pastas de primeiro nível**. Uma pasta nova nesse nível aparece no menu, a menos que o `_index.md` dela tenha `bookHidden: true`.
-- **Trilhas** aparece recolhida no menu (`bookCollapseSection: true` em `docs/_index.md`). O texto e a seta abrem e fecham a seção, graças ao override `layouts/_partials/docs/menu-filetree.html`, e ela vem aberta quando o leitor está numa trilha. Uma trilha com muitas páginas pode ser recolhida do mesmo jeito, no `_index.md` dela. **Artigos** não tem subitens.
+- **Trilhas** aparece recolhida no menu (`bookCollapseSection: true` em `docs/_index.md`). O texto e a seta abrem e fecham a seção, graças ao override `layouts/_partials/docs/menu-filetree.html`, e ela vem aberta quando o leitor está numa trilha. Uma trilha com subpáginas também fica recolhível, como Java e o Car Store. Com `bookMenuOverview: true` no `_index.md`, ela ganha o subitem "Visão geral", que leva à página da própria seção, já que o título só abre e fecha. **Artigos** não tem subitens.
 - Links internos usam o caminho do conteúdo (`/docs/java/`), não a URL final; o tema avisa no build se o destino não existir.
 - Ícones do menu ficam em `blog/assets/icons/` (licenças em `LICENSES.md`).
 - O Google Analytics só é incluído no build de produção, então o `hugo server` não coleta métricas.
+
+### Car Store (trilha Java)
+
+O Car Store é uma série de vídeo-aulas em 8 laboratórios: uma aplicação Java Web construída do zero. Fica em `docs/java/carstore/`, com um bundle por lab (`lab-1/` … `lab-8/`).
+
+- **Ordem:** vem de `weight`. A `date` é a data de publicação do primeiro vídeo do lab, exibida abaixo do título pelo shortcode `{{</* video-date */>}}`.
+- **Vídeos:** use `{{</* video id="<id>" title="<título no YouTube>" */>}}`.
+  - A página mostra só a miniatura local `video-<id>.jpg`, que precisa estar no bundle.
+  - O player, de `youtube-nocookie.com`, carrega só no clique; sem JavaScript, vira um link para o YouTube.
+  - Na versão em inglês, aparece "Video in Portuguese.".
+  - A miniatura é uma imagem JPG de 960×540, salva no bundle. Para trocar, substitua o arquivo mantendo o nome.
+- **Imagens:** todas as imagens do blog carregam sob demanda (`loading="lazy"`, com largura e altura), pelo render hook `layouts/_markup/render-image.html`. Os GIFs dos labs ficam no formato original.
+- **Traduções:** não copie as imagens nem as miniaturas para o bundle em inglês. Quando a imagem não está no bundle da tradução, o Hugo usa a do bundle em português, e o build publica um arquivo só.
+- **Lista de subpáginas:** a página da série e a página Java usam `{{</* child-pages */>}}`, que ignora rascunhos. O shortcode `section` do tema está depreciado.
+- **Rascunhos:** o Lab 8 é rascunho nos dois idiomas, porque o texto está incompleto. Os labs 1 a 7 e a página da série estão publicados em PT e EN. Uma tradução nova nasce com `draft: true` e só é publicada depois da revisão do autor.
 
 ### Tema claro/escuro
 

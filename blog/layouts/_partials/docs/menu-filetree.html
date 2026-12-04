@@ -1,10 +1,19 @@
-{{/* Override de themes/hugo-book/layouts/_partials/docs/menu-filetree.html: o título de uma seção recolhível (bookCollapseSection) abre e fecha a seção, em vez de navegar. */}}
+{{/* Override de themes/hugo-book/layouts/_partials/docs/menu-filetree.html:
+   - o título de uma seção recolhível (bookCollapseSection) abre e fecha a seção, em vez de navegar;
+   - com `bookMenuOverview: true`, a seção ganha o subitem "Visão geral", que leva à página dela. */}}
 {{ with (partialCached "docs/menu-section" .Site) }}
   {{ template "book-section-children" (dict "Section" . "CurrentPage" $) }}
 {{ end }}
 
 {{ define "book-section-children" }}{{/* (dict "Section" .Section "CurrentPage" .CurrentPage) */}}
   <ul>
+    {{- /* Override: numa seção recolhível com `bookMenuOverview: true`, o primeiro subitem é um
+           link para a página da própria seção, já que o título só abre e fecha. */}}
+    {{ if and .Section.Params.BookCollapseSection .Section.Params.bookMenuOverview }}
+      <li>
+        <a href="{{ .Section.RelPermalink }}" class="book-menu-overview{{ if eq $.CurrentPage .Section }} active{{ end }}">{{ i18n "sectionOverview" }}</a>
+      </li>
+    {{ end }}
     {{ range (where .Section.Pages "Params.bookHidden" "ne" true) }}
       {{ if .IsSection }}
         <li {{- if .Params.BookFlatSection }} class="book-section-flat" {{ end -}}>

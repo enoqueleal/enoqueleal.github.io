@@ -20,3 +20,13 @@
 
 - id: coverImageFor
   translation: "Cover image for {{ . }}"
+- id: translatedFromNoticePage
+  translation: This page was originally written in Portuguese.
+- id: playVideo
+  translation: "Play video: {{ . }}"
+- id: videoInPortuguese
+  translation: Video in Portuguese.
+- id: videoPublishedOn
+  translation: Video lesson published on
+- id: sectionOverview
+  translation: Overview

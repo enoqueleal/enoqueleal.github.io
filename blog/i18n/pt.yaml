@@ -20,3 +20,13 @@
 
 - id: coverImageFor
   translation: "Imagem de capa de {{ . }}"
+- id: translatedFromNoticePage
+  translation: Esta página foi escrita originalmente em português.
+- id: playVideo
+  translation: "Reproduzir vídeo: {{ . }}"
+- id: videoInPortuguese
+  translation: Vídeo em português.
+- id: videoPublishedOn
+  translation: Vídeo-aula publicada em
+- id: sectionOverview
+  translation: Visão geral
