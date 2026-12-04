@@ -61,12 +61,11 @@ O Car Store é uma série de vídeo-aulas em 8 laboratórios: uma aplicação Ja
 
 - **Ordem:** vem de `weight`. A `date` é a data de publicação do primeiro vídeo do lab, exibida abaixo do título pelo shortcode `{{</* video-date */>}}`.
 - **Vídeos:** use `{{</* video id="<id>" title="<título no YouTube>" */>}}`.
-  - A página mostra só a miniatura local `video-<id>.jpg`, que precisa estar no bundle.
+  - A capa vem do YouTube (`i.ytimg.com/vi/<id>/maxresdefault.jpg`, sem cookies e sem referrer). Trocar a capa no canal atualiza o blog, depois do cache do YouTube. Sem capa em alta resolução, o `video-embed.js` usa a `hqdefault`.
   - O player, de `youtube-nocookie.com`, carrega só no clique; sem JavaScript, vira um link para o YouTube.
   - Na versão em inglês, aparece "Video in Portuguese.".
-  - A miniatura é uma imagem JPG de 960×540, salva no bundle. Para trocar, substitua o arquivo mantendo o nome.
 - **Imagens:** todas as imagens do blog carregam sob demanda (`loading="lazy"`, com largura e altura), pelo render hook `layouts/_markup/render-image.html`. Os GIFs dos labs ficam no formato original.
-- **Traduções:** não copie as imagens nem as miniaturas para o bundle em inglês. Quando a imagem não está no bundle da tradução, o Hugo usa a do bundle em português, e o build publica um arquivo só.
+- **Traduções:** não copie as imagens para o bundle em inglês. Quando a imagem não está no bundle da tradução, o Hugo usa a do bundle em português, e o build publica um arquivo só.
 - **Lista de subpáginas:** a página da série e a página Java usam `{{</* child-pages */>}}`, que ignora rascunhos. O shortcode `section` do tema está depreciado.
 - **Rascunhos:** o Lab 8 é rascunho nos dois idiomas, porque o texto está incompleto. Os labs 1 a 7 e a página da série estão publicados em PT e EN. Uma tradução nova nasce com `draft: true` e só é publicada depois da revisão do autor.
 

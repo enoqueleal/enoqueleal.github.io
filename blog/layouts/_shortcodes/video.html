@@ -2,8 +2,9 @@
   Vídeo do YouTube com carregamento sob demanda.
   Uso: {{< video id="BtDiMAbq53E" title="Car Store #01 - Criando o Projeto Java Web" >}}
 
-  - Mostra a miniatura local `video-<id>.jpg` do bundle (numa tradução, vale a do idioma
-    padrão), sem nenhuma requisição ao YouTube.
+  - Mostra a capa atual do vídeo, servida pelo YouTube (i.ytimg.com, sem cookies): trocar a
+    capa no canal atualiza o blog. Se não houver capa em alta resolução, o video-embed.js
+    troca pela hqdefault, que sempre existe.
   - No clique, assets/video-embed.js troca a miniatura pelo player de youtube-nocookie.com.
   - Sem JavaScript, o botão é um link para o vídeo no YouTube.
   - Fora do português, avisa que o vídeo é em português.
@@ -11,12 +12,10 @@
 {{- $id := .Get "id" -}}
 {{- $title := .Get "title" -}}
 {{- if or (not $id) (not $title) }}{{ errorf "%s: o shortcode video exige id e title" .Page.File.Path }}{{ end -}}
-{{- $thumb := .Page.Resources.Get (printf "video-%s.jpg" $id) -}}
-{{- if not $thumb }}{{ errorf "%s: miniatura video-%s.jpg não encontrada no bundle" .Page.File.Path $id }}{{ end -}}
 <figure class="video-embed">
   <div class="video-embed-frame" data-video-id="{{ $id }}" data-video-title="{{ $title }}">
     <a class="video-embed-play" href="https://www.youtube.com/watch?v={{ $id }}" aria-label="{{ i18n "playVideo" $title }}">
-      <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" decoding="async" />
+      <img src="https://i.ytimg.com/vi/{{ $id }}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
       <svg class="video-embed-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false"><path class="video-embed-icon-bg" d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z"/><path class="video-embed-icon-arrow" d="M45 24 27 14v20z"/></svg>
     </a>
   </div>
