@@ -1,4 +1,4 @@
-# Publica enoque.dev no GitHub Pages: a página principal (HTML estático na raiz).
+# Publica enoque.dev no GitHub Pages: a página principal (HTML estático na raiz) e a página de portais (/portais/, não listada).
 # O blog fica em https://blog.enoque.dev/ (repositório enoqueleal/blog.enoque.dev) e os
 # quizzes em https://quizzes.enoque.dev/ (repositório enoqueleal/quizzes.enoque.dev).
 # Requer Settings → Pages → Source = "GitHub Actions".
@@ -31,7 +31,7 @@ jobs:
       - name: Montar página principal
         run: |
           mkdir -p _site
-          cp -R index.html CNAME css js fonts img _site/
+          cp -R index.html CNAME css js fonts img portais _site/
           find _site -name '.DS_Store' -delete
 
       - name: Enviar artefato

@@ -8,10 +8,17 @@ Esse é o repositório do meu site pessoal, construído para divulgação do meu
 | Caminho publicado | Origem no repositório | Tecnologia |
 |---|---|---|
 | `/` | `index.html`, `css/`, `js/`, `fonts/`, `img/` | HTML 5, CSS 3, JavaScript, Bootstrap 3.3, jQuery |
+| `/portais/` | `portais/index.html` | HTML e CSS puros |
 
 O blog fica em https://blog.enoque.dev (PT) e https://blog.enoque.dev/en/ (EN), no repositório [blog.enoque.dev](https://github.com/enoqueleal/blog.enoque.dev). Até dezembro de 2026 ele morava aqui, em `blog/`. `enoque.dev/blog/` não existe mais e responde 404, sem redirecionamento.
 
 Os quizzes ficam em https://quizzes.enoque.dev, no repositório [quizzes.enoque.dev](https://github.com/enoqueleal/quizzes.enoque.dev), com o link "Quizzes" no menu. Até dezembro de 2026 o Design Patterns Quiz morava aqui, em `design-patterns-quiz/`. `enoque.dev/design-patterns-quiz/` não existe mais e responde 404, sem redirecionamento.
+
+## Página de portais
+
+`https://enoque.dev/portais/` reúne atalhos para todos os projetos publicados (o site, o blog, os quizzes, os links com o painel de admin, o motors e o Diário de Mamadas), cada um com o link do repositório. É de uso próprio e **não é listada**: nenhuma página do site leva até ela, ela tem `noindex, nofollow` e não carrega o Google Analytics.
+
+Ela não é privada, porque o repositório é público. Por isso só pode ter endereços públicos, sem tokens, senhas ou dados pessoais. Quando um projeto novo entrar no ar, acrescente um cartão em `portais/index.html` e atualize a lista em `e2e/tests/portais.spec.ts`.
 
 ## Clonar
 
@@ -45,6 +52,6 @@ Para simular o deploy localmente:
 
 ```sh
 rm -rf _site && mkdir _site
-cp -R index.html CNAME css js fonts img _site/
+cp -R index.html CNAME css js fonts img portais _site/
 python3 -m http.server 8000 --directory _site
 ```
