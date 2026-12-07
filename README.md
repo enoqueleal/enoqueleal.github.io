@@ -16,7 +16,7 @@ Os quizzes ficam em https://quizzes.enoque.dev, no repositório [quizzes.enoque.
 
 ## Página de portais
 
-`https://enoque.dev/portais/` reúne atalhos para todos os projetos publicados (o site, o blog, os quizzes, os links com o painel de admin, o motors e o Diário de Mamadas), cada um com o link do repositório. É de uso próprio e **não é listada**: nenhuma página do site leva até ela, ela tem `noindex, nofollow` e não carrega o Google Analytics.
+`https://enoque.dev/portais/` reúne atalhos para todos os projetos publicados (o site, o blog, os quizzes, os links com o painel de admin, o motors e o Diário de Mamadas), cada um com o link do repositório. É de uso próprio e **não é listada**: nenhuma página do site leva até ela, ela tem `noindex, nofollow` e não carrega o Google Analytics. Vale salvá-la na tela inicial do celular para abrir qualquer projeto com um toque.
 
 Ela não é privada, porque o repositório é público. Por isso só pode ter endereços públicos, sem tokens, senhas ou dados pessoais. Quando um projeto novo entrar no ar, acrescente um cartão em `portais/index.html` e atualize a lista em `e2e/tests/portais.spec.ts`.
 
