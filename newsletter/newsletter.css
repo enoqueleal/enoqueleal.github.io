@@ -1,0 +1,84 @@
+/* Páginas da newsletter (enoque.dev/newsletter): mesmo visual da página principal
+   (Roboto nos títulos, Open Sans no texto, fundo escuro com foto, destaque verde #83af9d,
+   botão com borda, rodapé cinza), sem Bootstrap nem jQuery. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+	font-family: 'Open Sans', sans-serif;
+	-webkit-font-smoothing: antialiased;
+	color: #888;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+h1 { font-family: 'Roboto', sans-serif; }
+a { color: #83af9d; }
+
+/* Barra do topo, como o menu do site depois de rolar */
+.topo { background: #444; padding: 16px 20px; }
+.topo a.marca {
+	color: #fff; text-decoration: none; font-size: 20px; letter-spacing: 1px;
+	display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+}
+.topo a.marca .fa { color: #83af9d; }
+.topo a.marca:hover, .topo a.marca:focus-visible { color: #83af9d; }
+
+/* Palco com a foto do contato do site */
+.palco {
+	flex: 1;
+	background: #1c1f22 url(/img/contact-bg.jpg) center / cover no-repeat;
+	position: relative;
+	padding: 72px 20px 80px;
+}
+.palco::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+.caixa { position: relative; max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, .85); }
+.caixa h1 { color: #fff; font-size: 40px; font-weight: 300; line-height: 1.2; margin: 0; }
+.caixa hr { height: 2px; width: 60px; background: #A4DBC5; border: 0; margin: 24px 0 28px; }
+.caixa p { font-size: 16px; line-height: 1.6; margin: 0 0 20px; }
+.caixa a { color: #A4DBC5; }
+.caixa .icone-estado { font-size: 44px; margin-bottom: 20px; display: block; }
+.caixa .icone-estado.ok { color: #A4DBC5; }
+.caixa .icone-estado.alerta { color: #f0c36d; }
+
+/* Formulário, como o do contato do site */
+form { margin-top: 8px; }
+.campo { margin: 0 0 18px; }
+.campo label { display: block; font-size: 13px; letter-spacing: .5px; color: rgba(255, 255, 255, .8); margin-bottom: 6px; }
+.campo input[type=text], .campo input[type=email] {
+	display: block; width: 100%; padding: 10px 12px; font: inherit; font-size: 15px;
+	color: #555; background: #fff; border: 2px solid #ddd; border-radius: 2px; min-height: 44px;
+}
+.campo input:focus { outline: 0; border-color: #83af9d; }
+.consentimento label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .85); cursor: pointer; }
+.consentimento input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: #83af9d; }
+.armadilha { display: none; }
+.cf-turnstile { margin: 4px 0 8px; min-height: 65px; }
+.botao {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+	background: transparent; border: 2px solid rgba(255, 255, 255, .8); border-radius: 0;
+	padding: 10px 24px; margin-top: 12px; color: rgba(255, 255, 255, .9);
+	font: inherit; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; cursor: pointer;
+}
+.caixa a.botao { color: rgba(255, 255, 255, .9); }
+.botao:hover, .botao:focus-visible { background: #83af9d; border-color: #83af9d; color: #fff; }
+.caixa a.botao:hover, .caixa a.botao:focus-visible { color: #fff; }
+.botao:disabled { opacity: .6; cursor: wait; }
+#mensagem { min-height: 1.6em; margin-top: 18px; font-weight: 600; color: #fff; }
+#mensagem:empty { margin: 0; }
+.privacidade { font-size: 13px; color: rgba(255, 255, 255, .65); margin-top: 28px; }
+
+/* Redes, como a faixa social do site */
+.redes { text-align: center; padding: 34px 20px 30px; }
+.redes ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 40px; }
+.redes a { color: #777; font-size: 26px; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; }
+.redes a:hover, .redes a:focus-visible { color: #83af9d; }
+
+/* Rodapé do site */
+.rodape { background: #f6f6f6; text-align: center; padding: 15px 20px 10px; }
+.rodape p { font-size: 13px; color: #999; margin: 10px 0; }
+
+@media (max-width: 640px) {
+	.palco { padding: 44px 18px 56px; }
+	.caixa h1 { font-size: 30px; }
+}

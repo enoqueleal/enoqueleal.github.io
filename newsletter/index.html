@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter do Professor Enoque Leal</title>
+<link rel="stylesheet" href="/fonts/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400&amp;family=Open+Sans:400,600&amp;display=swap">
+<link rel="stylesheet" href="/newsletter/newsletter.css">
+<!-- Google Analytics (GA4): a mesma propriedade do site, do blog e dos quizzes -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X9L3PKSVL0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-X9L3PKSVL0');
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<header class="topo"><a class="marca" href="/"><i class="fa fa-code" aria-hidden="true"></i>enoque.dev</a></header>
+<main class="palco">
+<div class="caixa">
+<h1>Newsletter do Professor Enoque Leal</h1>
+<hr>
+<p>Novos projetos, fatos relevantes sobre tecnologia e oportunidades de trabalho, direto no seu e-mail.</p>
+
+<!--
+  data-api: o FunctionUrl que o `sam deploy` mostra no fim (sem a barra final).
+  data-sitekey do Turnstile: a "site key" criada no painel da Cloudflare (Turnstile > Add widget).
+  Contrato com o backend (repositório enoqueleal/newsletter): não mudar ids, nomes dos campos nem o JSON enviado.
+-->
+<form id="inscricao" data-api="https://r6cjbmif45j7gi2gefv3il2c4e0rnbrh.lambda-url.sa-east-1.on.aws">
+  <p class="campo">
+    <label for="nome">Nome (opcional)</label>
+    <input id="nome" name="nome" type="text" maxlength="60" autocomplete="given-name">
+  </p>
+  <p class="campo">
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" required maxlength="254" autocomplete="email">
+  </p>
+  <p class="armadilha" aria-hidden="true">
+    <label for="site">Não preencha este campo</label>
+    <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+  </p>
+  <p class="campo consentimento">
+    <label>
+      <input id="consentimento" name="consentimento" type="checkbox" required>
+      <span>Aceito receber a newsletter por e-mail. Posso cancelar a qualquer momento pelo link que vem em cada edição.</span>
+    </label>
+  </p>
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAHEfRl2Ze-t9sPRE" data-language="pt-BR" data-theme="dark"></div>
+  <p><button class="botao" type="submit"><i class="fa fa-envelope-o" aria-hidden="true"></i>Quero receber</button></p>
+  <p id="mensagem" role="status" aria-live="polite"></p>
+</form>
+
+<p class="privacidade">Uso o seu e-mail (e o seu nome, se informar) só para enviar a newsletter. Os contatos ficam guardados na
+Resend, a plataforma de envio. Você pode sair da lista quando quiser.</p>
+</div>
+</main>
+<nav class="redes" aria-label="Redes sociais">
+  <ul>
+    <li><a href="https://youtube.com/@enoque-dev" title="YouTube" aria-label="YouTube"><i class="fa fa-youtube" aria-hidden="true"></i></a></li>
+    <li><a href="https://instagram.com/enoque.dev" title="Instagram" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+  </ul>
+</nav>
+<footer class="rodape"><p>Copyright &copy; eleal. All rights reserved.</p></footer>
+
+<script>
+(function () {
+  var form = document.getElementById("inscricao");
+  var message = document.getElementById("mensagem");
+  var button = form.querySelector("button");
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var data = new FormData(form);
+    button.disabled = true;
+    message.textContent = "Enviando...";
+    fetch(form.dataset.api + "/inscrever", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        nome: data.get("nome") || "",
+        email: data.get("email") || "",
+        site: data.get("site") || "",
+        consentimento: document.getElementById("consentimento").checked,
+        turnstile: data.get("cf-turnstile-response") || ""
+      })
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; });
+    }).then(function (result) {
+      if (result.ok) {
+        form.reset();
+        message.textContent = "Quase lá! Enviei um e-mail com o link de confirmação. Confira a caixa de entrada " +
+          "(e o spam, por via das dúvidas).";
+      } else {
+        message.textContent = result.erro || "Não foi possível concluir agora. Tente de novo em instantes.";
+      }
+    }).catch(function () {
+      message.textContent = "Não foi possível concluir agora. Tente de novo em instantes.";
+    }).finally(function () {
+      button.disabled = false;
+      if (window.turnstile) { window.turnstile.reset(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
