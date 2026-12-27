@@ -9,6 +9,7 @@ Esse é o repositório do meu site pessoal, construído para divulgação do meu
 |---|---|---|
 | `/` | `index.html`, `css/`, `js/`, `fonts/`, `img/` | HTML 5, CSS 3, JavaScript, Bootstrap 3.3, jQuery |
 | `/portais/` | `portais/index.html` | HTML e CSS puros |
+| `/newsletter/` | `newsletter/` (inscrição, `confirmado/`, `link-invalido/`, `erro/`) | HTML e CSS puros, Cloudflare Turnstile |
 
 O blog fica em https://blog.enoque.dev (PT) e https://blog.enoque.dev/en/ (EN), no repositório [blog.enoque.dev](https://github.com/enoqueleal/blog.enoque.dev). Até dezembro de 2026 ele morava aqui, em `blog/`. `enoque.dev/blog/` não existe mais e responde 404, sem redirecionamento.
 
@@ -19,6 +20,16 @@ Os quizzes ficam em https://quizzes.enoque.dev, no repositório [quizzes.enoque.
 `https://enoque.dev/portais/` reúne atalhos para todos os projetos publicados (o site, o blog, os quizzes, os links com o painel de admin, o motors, o Grade Checker e o Diário de Mamadas), com o link do repositório nos projetos da conta enoqueleal. É de uso próprio e **não é listada**: nenhuma página do site leva até ela, ela tem `noindex, nofollow` e não carrega o Google Analytics. Vale salvá-la na tela inicial do celular para abrir qualquer projeto com um toque.
 
 Ela não é privada, porque o repositório é público. Por isso só pode ter endereços públicos, sem tokens, senhas ou dados pessoais. Quando um projeto novo entrar no ar, acrescente um cartão em `portais/index.html` e atualize a lista em `e2e/tests/portais.spec.ts`.
+
+## Newsletter
+
+`https://enoque.dev/newsletter/` é o formulário de inscrição da newsletter. O backend (a Lambda de inscrição e o envio pela Resend) fica no repositório `enoqueleal/newsletter`. As páginas seguem o visual do site com um CSS próprio (`newsletter/newsletter.css`), sem Bootstrap nem jQuery.
+
+Contrato com o backend, que não muda sem ajustar os dois lados:
+
+- O formulário faz `POST {data-api}/inscrever` com `{"email", "nome", "consentimento", "turnstile", "site"}`. O `data-api` é a URL da função, sem a barra final, e o `data-sitekey` é a chave pública do Turnstile para `enoque.dev`. Os dois são públicos.
+- O CORS da função só aceita a origem `https://enoque.dev`, então a inscrição de verdade só funciona com a página publicada.
+- A função redireciona para `/newsletter/confirmado/`, `/newsletter/link-invalido/` e `/newsletter/erro/` (parâmetros do deploy do backend). Essas três páginas têm `noindex`.
 
 ## Clonar
 
@@ -52,6 +63,6 @@ Para simular o deploy localmente:
 
 ```sh
 rm -rf _site && mkdir _site
-cp -R index.html CNAME css js fonts img portais _site/
+cp -R index.html CNAME css js fonts img portais newsletter _site/
 python3 -m http.server 8000 --directory _site
 ```
