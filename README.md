@@ -13,7 +13,7 @@ Esse é o repositório do meu site pessoal, construído para divulgação do meu
 
 O blog fica em https://blog.enoque.dev (PT) e https://blog.enoque.dev/en/ (EN), no repositório [blog.enoque.dev](https://github.com/enoqueleal/blog.enoque.dev). Até dezembro de 2026 ele morava aqui, em `blog/`. `enoque.dev/blog/` não existe mais e responde 404, sem redirecionamento.
 
-Os quizzes ficam em https://quizzes.enoque.dev, no repositório [quizzes.enoque.dev](https://github.com/enoqueleal/quizzes.enoque.dev), com o link "Quizzes" no menu. Até dezembro de 2026 o Design Patterns Quiz morava aqui, em `design-patterns-quiz/`. `enoque.dev/design-patterns-quiz/` não existe mais e responde 404, sem redirecionamento.
+Os quizzes ficam em https://quizzes.enoque.dev, no repositório [quizzes.enoque.dev](https://github.com/enoqueleal/quizzes.enoque.dev), com o link "Quizzes" no menu "Mais" (junto com Blog e Links; as seções da página ficam direto no menu). Até dezembro de 2026 o Design Patterns Quiz morava aqui, em `design-patterns-quiz/`. `enoque.dev/design-patterns-quiz/` não existe mais e responde 404, sem redirecionamento.
 
 ## Página de portais
 

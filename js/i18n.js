@@ -20,14 +20,15 @@
     const translationsData = {
         'pt': {
             "nav": {
-                "home": "Home",
                 "about": "Sobre",
                 "services": "Serviços",
                 "technologies": "Tecnologias",
                 "blog": "Blog",
                 "quizzes": "Quizzes",
                 "links": "Links",
-                "contact": "Contato"
+                "contact": "Contato",
+                "more": "Mais",
+                "external": "abre outro site"
             },
             "header": {
                 "greeting": "Olá, sou",
@@ -80,14 +81,15 @@
         },
         'en': {
             "nav": {
-                "home": "Home",
                 "about": "About",
                 "services": "Services",
                 "technologies": "Technologies",
                 "blog": "Blog",
                 "quizzes": "Quizzes",
                 "links": "Links",
-                "contact": "Contact"
+                "contact": "Contact",
+                "more": "More",
+                "external": "opens another site"
             },
             "header": {
                 "greeting": "Hi, I'm",

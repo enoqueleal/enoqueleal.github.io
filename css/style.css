@@ -855,3 +855,94 @@ svg.icon {
 }
 
 /* ======== Fim das regras responsivas adicionais ======== */
+/* ==========================================================
+   Menu (spec site-navigation): seções direto, externos em "Mais"
+   ========================================================== */
+/* Menu suspenso "Mais": fundo sólido no topo transparente e depois de rolar */
+#menu .dropdown-menu {
+	background-color: #444;
+	border: 0;
+	border-radius: 0;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+	padding: 6px 0;
+	min-width: 190px;
+}
+#menu .dropdown-menu > li > a {
+	color: #fff;
+	text-transform: uppercase;
+	font-size: 12px;
+	letter-spacing: 1px;
+	font-weight: 500;
+	padding: 12px 20px;
+	line-height: 20px;
+}
+#menu .dropdown-menu > li > a:hover,
+#menu .dropdown-menu > li > a:focus {
+	background-color: #83af9d;
+	color: #1f2328;
+	outline: 0;
+}
+#menu .dropdown-menu .fa-external-link {
+	font-size: 10px;
+	margin-left: 4px;
+	opacity: .8;
+}
+#menu.navbar-default .navbar-nav > .open > a,
+#menu.navbar-default .navbar-nav > .open > a:hover,
+#menu.navbar-default .navbar-nav > .open > a:focus {
+	background-color: transparent;
+	color: #A4DBC5;
+}
+#menu.navbar-default .navbar-nav > li > a:focus-visible,
+#menu .navbar-brand:focus-visible {
+	outline: 2px solid #83af9d;
+	outline-offset: 2px;
+}
+
+/* Abaixo de 992 px o menu fica recolhido (o Bootstrap 3 só recolhe abaixo de 768 px) */
+@media (min-width: 768px) and (max-width: 991px) {
+	#menu .navbar-header { float: none; }
+	#menu .navbar-toggle { display: block; }
+	#menu .navbar-collapse.collapse { display: none !important; }
+	#menu .navbar-collapse.collapse.in { display: block !important; }
+	#menu .navbar-collapse { border-top: 1px solid transparent; }
+	#menu .navbar-nav { float: none !important; margin: 7.5px 0; }
+	#menu .navbar-nav > li { float: none; }
+	#menu .navbar-right { float: none !important; margin-right: 0; }
+	#menu .navbar-nav .open .dropdown-menu {
+		position: static;
+		float: none;
+		width: auto;
+		margin-top: 0;
+		border: 0;
+		box-shadow: none;
+	}
+}
+@media (max-width: 991px) {
+	/* Menu aberto: fundo sólido, itens com toque de 44 px, sem rolagem interna com o "Mais" fechado */
+	#menu .navbar-collapse {
+		background-color: #444;
+		max-height: calc(100vh - 90px);
+		overflow-y: auto;
+	}
+	#menu.navbar-default .navbar-nav > li > a {
+		font-size: 13px;
+		padding: 12px 15px;
+		line-height: 20px;
+	}
+	#menu .navbar-nav .open .dropdown-menu {
+		background-color: transparent;
+		box-shadow: none;
+		padding: 0;
+	}
+	#menu.navbar-default .navbar-nav .open .dropdown-menu > li > a {
+		color: #fff;
+		padding: 12px 15px 12px 32px;
+		line-height: 20px;
+	}
+	#menu.navbar-default .navbar-nav .open .dropdown-menu > li > a:hover,
+	#menu.navbar-default .navbar-nav .open .dropdown-menu > li > a:focus {
+		background-color: #83af9d;
+		color: #1f2328;
+	}
+}

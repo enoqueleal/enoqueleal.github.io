@@ -40,21 +40,26 @@
             <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
                     data-target="#bs-example-navbar-collapse-1"><span class="sr-only">Toggle navigation</span> <span
                     class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span></button>
-            <a class="navbar-brand" href="index.html"><i class="fa fa-code"></i> enoque.dev</a></div>
+            <a class="navbar-brand page-scroll" href="#home"><i class="fa fa-code" aria-hidden="true"></i> enoque.dev</a></div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
         <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <!-- Seções da página direto no menu; tudo que sai do site fica em "Mais" (spec site-navigation) -->
             <ul class="nav navbar-nav navbar-right">
-                <li><a href="#home" class="page-scroll" data-i18n="nav.home">Home</a></li>
                 <li><a href="#about-section" class="page-scroll" data-i18n="nav.about">Sobre</a></li>
                 <li><a href="#services-section" class="page-scroll" data-i18n="nav.services">Serviços</a></li>
                 <li><a href="#works-section" class="page-scroll" data-i18n="nav.technologies">Tecnologias</a></li>
-                <li><a href="https://blog.enoque.dev/" id="nav-blog" data-i18n="nav.blog">Blog</a></li>
-                <li><a href="https://quizzes.enoque.dev/" id="nav-quizzes" data-i18n="nav.quizzes">Quizzes</a></li>
-                <li><a href="https://links.enoque.dev" class="page-scroll" data-i18n="nav.links">Links</a></li>
                 <li><a href="#contact-section" class="page-scroll" data-i18n="nav.contact">Contato</a></li>
-                <li><a href="#" id="lang-pt" class="page-scroll">🇧🇷 PT</a></li>
-                <li><a href="#" id="lang-en" class="page-scroll">🇺🇸 EN</a></li>
+                <li class="dropdown" id="nav-mais">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.more">Mais</span> <span class="caret" aria-hidden="true"></span></a>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                        <li><a href="https://blog.enoque.dev/" id="nav-blog"><span data-i18n="nav.blog">Blog</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site</span>)</span></a></li>
+                        <li><a href="https://links.enoque.dev/"><span data-i18n="nav.links">Links</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site</span>)</span></a></li>
+                        <li><a href="https://quizzes.enoque.dev/" id="nav-quizzes"><span data-i18n="nav.quizzes">Quizzes</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site</span>)</span></a></li>
+                    </ul>
+                </li>
+                <li><a href="#" id="lang-pt">🇧🇷 PT</a></li>
+                <li><a href="#" id="lang-en">🇺🇸 EN</a></li>
             </ul>
         </div>
         <!-- /.navbar-collapse -->

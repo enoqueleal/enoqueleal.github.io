@@ -53,6 +53,36 @@ function main() {
 
   	});
 
+    /*====================================
+    Menu: recolhido e "Mais" (spec site-navigation)
+    ======================================*/
+    var $menuCollapse = $('#bs-example-navbar-collapse-1');
+    var $mais = $('#nav-mais');
+    var $maisToggle = $mais.children('.dropdown-toggle');
+
+    function fecharMais() {
+        if ($mais.hasClass('open')) $maisToggle.dropdown('toggle');
+    }
+
+    // No menu recolhido, tocar numa seção fecha o menu
+    $('#menu a.page-scroll').on('click', function() {
+        if ($menuCollapse.hasClass('in')) $menuCollapse.collapse('hide');
+    });
+
+    // Fechar o menu recolhido fecha também o "Mais"
+    $menuCollapse.on('hidden.bs.collapse', fecharMais);
+
+    // Teclado dentro do "Mais": Esc fecha e devolve o foco; Tab depois do último item fecha
+    $mais.find('.dropdown-menu').on('keydown', 'a', function(e) {
+        if (e.which === 27) {
+            e.preventDefault();
+            fecharMais();
+            $maisToggle.trigger('focus');
+        } else if (e.which === 9 && !e.shiftKey && $(this).closest('li').is(':last-child')) {
+            fecharMais();
+        }
+    });
+
   	/*====================================
     Portfolio Isotope Filter
     ======================================*/
