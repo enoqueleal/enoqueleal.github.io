@@ -78,8 +78,7 @@
             "contact": {
                 "title": "Entre em contato",
                 "contactInfo": "Informações de contato",
-                "location": "São Paulo - SP, Brazil",
-                "contactInstructions": "Para entrar em contato comigo, abra uma <b>Issue</b> no repositório listado abaixo"
+                "location": "São Paulo - SP, Brazil"
             },
             "footer": {
                 "copyright": "Copyright © eleal. All rights reserved."
@@ -148,8 +147,7 @@
             "contact": {
                 "title": "Get in touch",
                 "contactInfo": "Contact information",
-                "location": "São Paulo - SP, Brazil",
-                "contactInstructions": "To get in touch with me, open an <b>Issue</b> in the repository listed below"
+                "location": "São Paulo - SP, Brazil"
             },
             "footer": {
                 "copyright": "Copyright © eleal. All rights reserved."

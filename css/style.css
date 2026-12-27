@@ -1029,5 +1029,11 @@ svg.icon {
 /* O título recebe o foco do atalho "News" (tabindex="-1"): não é um controle, então sem contorno */
 #newsletter-titulo:focus { outline: none; }
 
-/* Contato: o endereço longo do GitHub quebra em vez de passar da borda no celular */
-#contact-section a[href*="github.com"] { overflow-wrap: anywhere; }
+/* Contato: e-mail legível sobre a foto escura (o cinza #777 global ficava ilegível) */
+#contact-section a { color: #fff; text-decoration: underline; }
+#contact-section a:hover, #contact-section a:focus { color: #A4DBC5; }
+/* Fundo fixo não funciona no Safari do iPhone (a foto é esticada até a altura da página
+   e aparece como um borrão): em telas de toque e estreitas a foto rola com a página */
+@media (max-width: 991px), (hover: none) {
+	#contact-section { background-attachment: scroll; background-position: center; }
+}
