@@ -946,3 +946,88 @@ svg.icon {
 		color: #1f2328;
 	}
 }
+
+/* ==========================================================
+   Newsletter na página principal (spec site-newsletter-signup)
+   ========================================================== */
+#newsletter-section {
+	background-color: #4a7a67;
+	color: #fff;
+	padding: 64px 0;
+}
+#newsletter-section .newsletter-caixa { max-width: 800px; }
+#newsletter-section h2 {
+	color: #fff;
+	font-size: 36px;
+	font-weight: 300;
+	line-height: 1.2;
+	margin: 0 0 14px;
+}
+#newsletter-section h2 .fa { font-size: 30px; margin-right: 6px; }
+#newsletter-section p { color: #fff; }
+#newsletter-section .newsletter-promessa { font-size: 16px; line-height: 1.6; margin: 0 0 24px; }
+#newsletter-section .newsletter-linha { display: flex; gap: 10px; align-items: stretch; }
+#newsletter-section input[type=email] {
+	flex: 1;
+	min-width: 0;
+	min-height: 48px;
+	padding: 10px 14px;
+	font-size: 15px;
+	color: #555;
+	background: #fff;
+	border: 2px solid #fff;
+	border-radius: 2px;
+}
+#newsletter-section input[type=email]::placeholder { color: #767676; }
+#newsletter-section input[type=email]:focus { outline: 3px solid #A4DBC5; outline-offset: 2px; }
+#newsletter-section .btn {
+	margin: 0;
+	min-height: 48px;
+	padding: 10px 24px;
+	font-size: 15px;
+	color: #fff;
+	border-color: #fff;
+	white-space: nowrap;
+}
+#newsletter-section .btn:hover,
+#newsletter-section .btn:focus {
+	background-color: #fff;
+	border-color: #fff;
+	color: #2f5446;
+	outline: 0;
+}
+#newsletter-section .btn:focus-visible { outline: 3px solid #A4DBC5; outline-offset: 2px; }
+#newsletter-section .btn:disabled { opacity: .7; cursor: wait; }
+#newsletter-section .newsletter-armadilha { display: none; }
+#newsletter-section .newsletter-extra { margin-top: 18px; animation: newsletter-abrir .25s ease-out; }
+#newsletter-section .newsletter-consentimento {
+	float: none;
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #fff;
+	cursor: pointer;
+	margin: 0;
+}
+#newsletter-section .newsletter-consentimento input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: #2f5446; }
+#newsletter-section .newsletter-turnstile { margin-top: 12px; }
+#newsletter-section .newsletter-mensagem { font-weight: 600; font-size: 15px; margin: 18px 0 0; }
+#newsletter-section .newsletter-mensagem:empty { margin: 0; }
+#newsletter-section .newsletter-mensagem:focus { outline: 0; }
+#newsletter-section .newsletter-mensagem a { color: #fff; text-decoration: underline; }
+@keyframes newsletter-abrir { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+	#newsletter-section .newsletter-extra { animation: none; }
+}
+@media (max-width: 600px) {
+	#newsletter-section { padding: 48px 0; }
+	#newsletter-section h2 { font-size: 30px; }
+	#newsletter-section .newsletter-linha { flex-direction: column; }
+}
+/* O título recebe o foco do atalho "News" (tabindex="-1"): não é um controle, então sem contorno */
+#newsletter-titulo:focus { outline: none; }
+
+/* Contato: o endereço longo do GitHub quebra em vez de passar da borda no celular */
+#contact-section a[href*="github.com"] { overflow-wrap: anywhere; }

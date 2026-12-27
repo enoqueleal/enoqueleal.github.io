@@ -49,13 +49,14 @@
                 <li><a href="#about-section" class="page-scroll" data-i18n="nav.about">Sobre</a></li>
                 <li><a href="#services-section" class="page-scroll" data-i18n="nav.services">Serviços</a></li>
                 <li><a href="#works-section" class="page-scroll" data-i18n="nav.technologies">Tecnologias</a></li>
+                <li><a href="#newsletter-section" class="page-scroll" data-foco="newsletter-titulo" data-i18n="nav.news">News</a></li>
                 <li><a href="#contact-section" class="page-scroll" data-i18n="nav.contact">Contato</a></li>
                 <li class="dropdown" id="nav-mais">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.more">Mais</span> <span class="caret" aria-hidden="true"></span></a>
                     <ul class="dropdown-menu dropdown-menu-right">
-                        <li><a href="https://blog.enoque.dev/" id="nav-blog"><span data-i18n="nav.blog">Blog</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site</span>)</span></a></li>
-                        <li><a href="https://links.enoque.dev/"><span data-i18n="nav.links">Links</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site</span>)</span></a></li>
-                        <li><a href="https://quizzes.enoque.dev/" id="nav-quizzes"><span data-i18n="nav.quizzes">Quizzes</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site</span>)</span></a></li>
+                        <li><a href="https://blog.enoque.dev/" id="nav-blog" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.blog">Blog</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site em nova guia</span>)</span></a></li>
+                        <li><a href="https://links.enoque.dev/" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.links">Links</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site em nova guia</span>)</span></a></li>
+                        <li><a href="https://quizzes.enoque.dev/" id="nav-quizzes" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.quizzes">Quizzes</span> <i class="fa fa-external-link" aria-hidden="true"></i><span class="sr-only"> (<span data-i18n="nav.external">abre outro site em nova guia</span>)</span></a></li>
                     </ul>
                 </li>
                 <li><a href="#" id="lang-pt">🇧🇷 PT</a></li>
@@ -239,6 +240,35 @@
     </div>
 </div>
 
+<!-- Newsletter (spec site-newsletter-signup): depois de Tecnologias, antes do Contato; formulário compacto, o resto aparece ao tocar no e-mail -->
+<div id="newsletter-section">
+    <div class="container">
+        <div class="newsletter-caixa">
+            <h2 id="newsletter-titulo" tabindex="-1"><i class="fa fa-envelope-o" aria-hidden="true"></i> <span data-i18n="newsletter.title">Newsletter</span></h2>
+            <p class="newsletter-promessa" data-i18n="newsletter.description">Novos projetos, fatos relevantes sobre tecnologia e oportunidades, direto no seu e-mail, uma vez por mês.</p>
+            <form id="newsletter-form" hidden>
+                <div class="newsletter-linha">
+                    <label for="newsletter-email" class="sr-only" data-i18n="newsletter.emailLabel">E-mail</label>
+                    <input id="newsletter-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="seu@email.com" data-i18n="newsletter.emailPlaceholder">
+                    <button type="submit" class="btn btn-default" data-i18n="newsletter.button">Quero receber</button>
+                </div>
+                <p class="newsletter-armadilha" aria-hidden="true">
+                    <label for="newsletter-site">Não preencha este campo</label>
+                    <input id="newsletter-site" name="site" type="text" tabindex="-1" autocomplete="off">
+                </p>
+                <div class="newsletter-extra" id="newsletter-extra" hidden>
+                    <label class="newsletter-consentimento">
+                        <input name="consentimento" type="checkbox" required>
+                        <span data-i18n="newsletter.consent">Aceito receber a newsletter por e-mail. Posso cancelar a qualquer momento pelo link que vem em cada edição.</span>
+                    </label>
+                    <div class="newsletter-turnstile" id="newsletter-turnstile"></div>
+                </div>
+            </form>
+            <p id="newsletter-mensagem" class="newsletter-mensagem" role="status" aria-live="polite" tabindex="-1"></p>
+            <noscript><p><a class="btn btn-default" href="/newsletter/">Assinar a newsletter</a></p></noscript>
+        </div>
+    </div>
+</div>
 <!-- Contact Section -->
 <div id="contact-section">
     <div class="container">
@@ -253,7 +283,7 @@
             <div class="space"></div>
             <p><i class="fa fa-envelope-o fa-fw"></i><span data-i18n="contact.contactInstructions">Para entrar em contato comigo, abra uma <b>Issue</b> no repositório listado abaixo</span></p>
             <div class="space"></div>
-            <p><i class="fa fa-github fa-fw"></i> <a href="https://github.com/enoqueleal/enoqueleal.github.io/issues">https://github.com/enoqueleal/enoqueleal.github.io/issues</a></p>
+            <p><i class="fa fa-github fa-fw"></i> <a href="https://github.com/enoqueleal/enoqueleal.github.io/issues" target="_blank" rel="noopener noreferrer">https://github.com/enoqueleal/enoqueleal.github.io/issues<span class="sr-only"> (<span data-i18n="nav.external">abre outro site em nova guia</span>)</span></a></p>
         </div>
     </div>
 </div>
@@ -262,9 +292,9 @@
     <div class="container">
         <div class="social wow fadeInDown" data-wow-delay="600ms">
             <ul>
-                <li><a href="https://github.com/enoqueleal" title="GitHub"><i class="fa fa-github"></i></a></li>
-                <li><a href="https://www.linkedin.com/in/enoqueleal" title="LinkedIn"><i class="fa fa-linkedin"></i></a></li>
-                <li><a href="https://www.youtube.com/@enoque-dev" title="YouTube"><i class="fa fa-youtube"></i></a></li>
+                <li><a href="https://github.com/enoqueleal" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i><span class="sr-only">GitHub</span><span class="sr-only"> (<span data-i18n="nav.external">abre outro site em nova guia</span>)</span></a></li>
+                <li><a href="https://www.linkedin.com/in/enoqueleal" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin" aria-hidden="true"></i><span class="sr-only">LinkedIn</span><span class="sr-only"> (<span data-i18n="nav.external">abre outro site em nova guia</span>)</span></a></li>
+                <li><a href="https://www.youtube.com/@enoque-dev" title="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa fa-youtube" aria-hidden="true"></i><span class="sr-only">YouTube</span><span class="sr-only"> (<span data-i18n="nav.external">abre outro site em nova guia</span>)</span></a></li>
             </ul>
         </div>
     </div>
@@ -289,6 +319,23 @@
 <script type="text/javascript" src="js/prefs.js"></script>
 <script type="text/javascript" src="js/i18n.js"></script>
 <script type="text/javascript" src="js/main.js"></script>
+<script type="text/javascript" src="js/newsletter.js"></script>
+<script type="text/javascript">
+    (function () {
+        var form = document.getElementById('newsletter-form');
+        form.hidden = false;
+        enoqueNewsletter.ligar(form, {
+            origem: 'home',
+            mensagem: document.getElementById('newsletter-mensagem'),
+            turnstile: document.getElementById('newsletter-turnstile'),
+            carregar: 'ao-abrir',
+            aparencia: 'interaction-only',
+            esconderAoConcluir: true,
+            linkReserva: true,
+            aoAbrir: function () { document.getElementById('newsletter-extra').hidden = false; }
+        });
+    })();
+</script>
 </body>
 
 </html>

@@ -15,7 +15,6 @@
   gtag('js', new Date());
   gtag('config', 'G-X9L3PKSVL0');
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <header class="topo"><a class="marca" href="/"><i class="fa fa-code" aria-hidden="true"></i>enoque.dev</a></header>
@@ -23,14 +22,11 @@
 <div class="caixa">
 <h1>Newsletter do Professor Enoque Leal</h1>
 <hr>
-<p>Novos projetos, fatos relevantes sobre tecnologia e oportunidades de trabalho, direto no seu e-mail.</p>
+<p>Novos projetos, fatos relevantes sobre tecnologia e oportunidades, direto no seu e-mail, uma vez por mês.</p>
 
-<!--
-  data-api: o FunctionUrl que o `sam deploy` mostra no fim (sem a barra final).
-  data-sitekey do Turnstile: a "site key" criada no painel da Cloudflare (Turnstile > Add widget).
-  Contrato com o backend (repositório enoqueleal/newsletter): não mudar ids, nomes dos campos nem o JSON enviado.
--->
-<form id="inscricao" data-api="https://r6cjbmif45j7gi2gefv3il2c4e0rnbrh.lambda-url.sa-east-1.on.aws">
+<!-- A URL da função e a chave do Turnstile ficam em /js/newsletter.js (contrato com o backend, repositório enoqueleal/newsletter).
+     Não mudar ids, nomes dos campos nem o JSON enviado. -->
+<form id="inscricao">
   <p class="campo">
     <label for="nome">Nome (opcional)</label>
     <input id="nome" name="nome" type="text" maxlength="60" autocomplete="given-name">
@@ -49,13 +45,11 @@
       <span>Aceito receber a newsletter por e-mail. Posso cancelar a qualquer momento pelo link que vem em cada edição.</span>
     </label>
   </p>
-  <div class="cf-turnstile" data-sitekey="0x4AAAAAAHEfRl2Ze-t9sPRE" data-language="pt-BR" data-theme="dark"></div>
+  <div class="cf-turnstile" id="turnstile"></div>
   <p><button class="botao" type="submit"><i class="fa fa-envelope-o" aria-hidden="true"></i>Quero receber</button></p>
   <p id="mensagem" role="status" aria-live="polite"></p>
 </form>
 
-<p class="privacidade">Uso o seu e-mail (e o seu nome, se informar) só para enviar a newsletter. Os contatos ficam guardados na
-Resend, a plataforma de envio. Você pode sair da lista quando quiser.</p>
 </div>
 </main>
 <nav class="redes" aria-label="Redes sociais">
@@ -66,44 +60,14 @@ Resend, a plataforma de envio. Você pode sair da lista quando quiser.</p>
 </nav>
 <footer class="rodape"><p>Copyright &copy; eleal. All rights reserved.</p></footer>
 
+<script src="/js/newsletter.js"></script>
 <script>
-(function () {
-  var form = document.getElementById("inscricao");
-  var message = document.getElementById("mensagem");
-  var button = form.querySelector("button");
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    var data = new FormData(form);
-    button.disabled = true;
-    message.textContent = "Enviando...";
-    fetch(form.dataset.api + "/inscrever", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        nome: data.get("nome") || "",
-        email: data.get("email") || "",
-        site: data.get("site") || "",
-        consentimento: document.getElementById("consentimento").checked,
-        turnstile: data.get("cf-turnstile-response") || ""
-      })
-    }).then(function (response) {
-      return response.json().catch(function () { return {}; });
-    }).then(function (result) {
-      if (result.ok) {
-        form.reset();
-        message.textContent = "Quase lá! Enviei um e-mail com o link de confirmação. Confira a caixa de entrada " +
-          "(e o spam, por via das dúvidas).";
-      } else {
-        message.textContent = result.erro || "Não foi possível concluir agora. Tente de novo em instantes.";
-      }
-    }).catch(function () {
-      message.textContent = "Não foi possível concluir agora. Tente de novo em instantes.";
-    }).finally(function () {
-      button.disabled = false;
-      if (window.turnstile) { window.turnstile.reset(); }
-    });
+  enoqueNewsletter.ligar(document.getElementById('inscricao'), {
+    origem: 'pagina',
+    mensagem: document.getElementById('mensagem'),
+    turnstile: document.getElementById('turnstile'),
+    carregar: 'agora'
   });
-})();
 </script>
 </body>
 </html>

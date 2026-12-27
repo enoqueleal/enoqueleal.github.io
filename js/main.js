@@ -13,9 +13,14 @@ function main() {
           var target = $(this.hash);
           target = target.length ? target : $('[name="' + this.hash.slice(1) + '"]');
           if (target.length) {
+            var foco = this.getAttribute('data-foco');
             $('html,body').animate({
               scrollTop: target.offset().top - 40
-            }, 900);
+            }, 900).promise().done(function() {
+              // Atalho "News": o foco vai para o título do bloco só ao fim da rolagem, sem um segundo salto
+              var campo = foco && document.getElementById(foco);
+              if (campo) campo.focus({ preventScroll: true });
+            });
             return false;
           }
         }

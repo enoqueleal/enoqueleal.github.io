@@ -66,7 +66,6 @@ form { margin-top: 8px; }
 .botao:disabled { opacity: .6; cursor: wait; }
 #mensagem { min-height: 1.6em; margin-top: 18px; font-weight: 600; color: #fff; }
 #mensagem:empty { margin: 0; }
-.privacidade { font-size: 13px; color: rgba(255, 255, 255, .65); margin-top: 28px; }
 
 /* Redes, como a faixa social do site */
 .redes { text-align: center; padding: 34px 20px 30px; }

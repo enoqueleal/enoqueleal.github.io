@@ -23,11 +23,16 @@ Ela não é privada, porque o repositório é público. Por isso só pode ter en
 
 ## Newsletter
 
-`https://enoque.dev/newsletter/` é o formulário de inscrição da newsletter. O backend (a Lambda de inscrição e o envio pela Resend) fica no repositório `enoqueleal/newsletter`. As páginas seguem o visual do site com um CSS próprio (`newsletter/newsletter.css`), sem Bootstrap nem jQuery.
+Há dois formulários de inscrição, com o mesmo script (`js/newsletter.js`):
+
+- **Na página principal**, o bloco "Newsletter" depois de "Tecnologias", antes de "Contato". Começa só com o e-mail; ao tocar nele aparecem o consentimento e o Turnstile (carregado só nesse momento). O item "News" do menu leva até ele.
+- **Em `https://enoque.dev/newsletter/`**, a página dedicada, para divulgar fora do site. Segue o visual do site com um CSS próprio (`newsletter/newsletter.css`), sem Bootstrap nem jQuery.
+
+O backend (a Lambda de inscrição e o envio pela Resend) fica no repositório `enoqueleal/newsletter`. Uma inscrição aceita gera o evento `sign_up` no GA4, com `origem` `home` ou `pagina` (para ver a origem nos relatórios, registre `origem` como dimensão personalizada no GA).
 
 Contrato com o backend, que não muda sem ajustar os dois lados:
 
-- O formulário faz `POST {data-api}/inscrever` com `{"email", "nome", "consentimento", "turnstile", "site"}`. O `data-api` é a URL da função, sem a barra final, e o `data-sitekey` é a chave pública do Turnstile para `enoque.dev`. Os dois são públicos.
+- Os formulários fazem `POST {API}/inscrever` com `{"email", "nome", "consentimento", "turnstile", "site"}` (no bloco da página principal, `nome` vai vazio). A URL da função (`API`, sem a barra final) e a chave pública do Turnstile para `enoque.dev` (`SITEKEY`) ficam só em `js/newsletter.js`. As duas são públicas.
 - O CORS da função só aceita a origem `https://enoque.dev`, então a inscrição de verdade só funciona com a página publicada.
 - A função redireciona para `/newsletter/confirmado/`, `/newsletter/link-invalido/` e `/newsletter/erro/` (parâmetros do deploy do backend). Essas três páginas têm `noindex`.
 

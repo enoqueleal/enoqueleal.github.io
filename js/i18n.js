@@ -26,9 +26,10 @@
                 "blog": "Blog",
                 "quizzes": "Quizzes",
                 "links": "Links",
+                "news": "News",
                 "contact": "Contato",
                 "more": "Mais",
-                "external": "abre outro site"
+                "external": "abre outro site em nova guia"
             },
             "header": {
                 "greeting": "Olá, sou",
@@ -66,6 +67,14 @@
                 "frameworks": "Frameworks",
                 "cloudProviders": "Cloud Providers"
             },
+            "newsletter": {
+                "title": "Newsletter",
+                "description": "Novos projetos, fatos relevantes sobre tecnologia e oportunidades, direto no seu e-mail, uma vez por mês.",
+                "emailLabel": "E-mail",
+                "emailPlaceholder": "seu@email.com",
+                "button": "Quero receber",
+                "consent": "Aceito receber a newsletter por e-mail. Posso cancelar a qualquer momento pelo link que vem em cada edição."
+            },
             "contact": {
                 "title": "Entre em contato",
                 "contactInfo": "Informações de contato",
@@ -87,9 +96,10 @@
                 "blog": "Blog",
                 "quizzes": "Quizzes",
                 "links": "Links",
+                "news": "News",
                 "contact": "Contact",
                 "more": "More",
-                "external": "opens another site"
+                "external": "opens another site in a new tab"
             },
             "header": {
                 "greeting": "Hi, I'm",
@@ -126,6 +136,14 @@
                 "languages": "Languages",
                 "frameworks": "Frameworks",
                 "cloudProviders": "Cloud Providers"
+            },
+            "newsletter": {
+                "title": "Newsletter (in Portuguese)",
+                "description": "New projects, relevant tech news and opportunities, straight to your inbox once a month.",
+                "emailLabel": "Email",
+                "emailPlaceholder": "you@email.com",
+                "button": "Subscribe",
+                "consent": "I agree to receive the newsletter by email. I can unsubscribe at any time using the link in every issue."
             },
             "contact": {
                 "title": "Get in touch",
